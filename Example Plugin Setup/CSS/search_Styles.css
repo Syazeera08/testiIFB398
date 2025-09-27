@@ -1,0 +1,24 @@
+/* Set the aspect ratio to 2:3 */
+body {
+    height: 100vh;
+    width: calc(100vh * 2/3);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Center the content vertically */
+.content {
+    margin-top: 0vh;
+    text-align: center;
+}
+
+/* Style the search form */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}

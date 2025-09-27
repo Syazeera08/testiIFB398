@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"  # Change to your secure password
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend  # Path to your backend Dockerfile
+    container_name: backend-container
+    ports:
+      - "5000:5000"    # Expose backend port
+    depends_on:
+      - sqlserver
+    environment:
+      # Example connection string for SQL Server
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=YourDB;User Id=sa;Password=YourStrong!Passw0rd;
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend  # Path to your frontend Dockerfile
+    container_name: frontend-container
+    ports:
+      - "3000:3000"    # Expose frontend port
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

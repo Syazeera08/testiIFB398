@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Security Page</title>
+  <link href="../Css/security_Styles.css" rel="stylesheet"/>
+  <script src="../Js/security_Script.js"></script>
+ </head>
+ <body>
+  <div class="innerPages" id="securityPage" nameOnButton="Security">
+   <div class="container">
+    <h1>Security Settings/Information</h1>
+    <details id="pluginManagement">
+        <summary>Plugin Management</summary>
+        <!-- Search bar to search for a specific user -->
+        <input type="text" id="pluginSearch" onkeyup="searchPlugin()" placeholder="Search for Plugin..">
+        <table id="pluginTable">
+            <tr>
+                <th>Plugin</th>
+                <th>Current Users</th>
+                <th>Developer</th>
+                <th>Actions</th>
+                <th>Security Level</th>
+            </tr>
+            <tr>
+                <td>pluginExample1</td>
+                <td>testuser1@example.com</td>
+                <td>testDeveloper1</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="pluginSecurityLevel1" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>pluginExample2</td>
+                <td>testuser2@example.com</td>
+                <td>testDeveloper2</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="pluginSecurityLevel2" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </details>
+    <details id="userManagement">
+        <summary>User Management</summary>
+        <!-- Search bar to search for a specific user -->
+        <input type="text" id="userSearch" onkeyup="searchUser()" placeholder="Search for users..">
+        <table id="userTable">
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+                <th>Security Level</th>
+            </tr>
+            <tr>
+                <td>testuser1</td>
+                <td>testuser1@example.com</td>
+                <td>User</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="userSecurityLevel1" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>testuser2</td>
+                <td>testuser2@example.com</td>
+                <td>Admin</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="userSecurityLevel1" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </details>
+    <details id="businessManagement">
+        <summary>Business Management</summary>
+        <!-- Search bar to search for a specific user -->
+        <input type="text" id="businessSearch" onkeyup="searchBusiness()" placeholder="Search for Business..">
+        <table id="businessTable">
+            <tr>
+                <th>Business</th>
+                <th>Email</th>
+                <th>Plugins Used</th>
+                <th>Actions</th>
+                <th>Security Level</th>
+            </tr>
+            <tr>
+                <td>testbusiness1</td>
+                <td>testbusiness1@example.com</td>
+                <td>plugin1</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="businessSecurityLevel1" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>testbusiness2</td>
+                <td>testbusiness2@example.com</td>
+                <td>plugin2</td>
+                <td>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                </td>
+                <td>
+                    <select id="businessSecurityLevel1" onfocus="this.prevValue = this.value;" onchange="confirmChange(this)">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </details>
+    <details id="auditLogs">
+        <summary>Audit Logs</summary>
+        <!-- Audit Logs Content Goes Here -->
+    </details>
+    <details id="systemSettings">
+        <summary>System Settings</summary>
+        <!-- System Settings Content Goes Here -->
+    </details>
+    <details id="reports">
+        <summary>Reports</summary>
+        <!-- Reports Content Goes Here -->
+    </details>
+   </div>
+  </div>
+ </body>
+</html>

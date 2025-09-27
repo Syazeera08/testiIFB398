@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"  # Change to your secure password
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    networks:
+      - app-network
+
+  backend:
+    build: .   # use Dockerfile in the root (C:\Users\syazeera\Cobble Platform)
+    container_name: cobble-backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - sqlserver
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=CobbleDB;User Id=sa;Password=YourStrong!Passw0rd;"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
